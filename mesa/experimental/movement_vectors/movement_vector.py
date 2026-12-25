@@ -55,3 +55,16 @@ class MovementVector:
         self.y_position_function = y_position_function
         self.inv_x_position_function = inv_x_position_function
         self.inv_y_position_function = inv_y_position_function
+
+    def update_x_position_function(
+        self,
+        new_x_position_function: Callable[[Number], Number],
+    ) -> None:
+        """Update the vector's 'x_postion_function' to a new position function."""
+        if not callable(new_x_position_function):
+            raise TypeError(
+                "The parameter 'new_x_position_function' type should be a callable that to receive a number and return a number.\n"
+                f"But it is '{type(new_x_position_function).__name__}'."
+            )
+
+        self.x_position_function = new_x_position_function
