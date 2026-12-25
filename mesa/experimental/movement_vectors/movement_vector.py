@@ -60,7 +60,7 @@ class MovementVector:
         self,
         new_x_position_function: Callable[[Number], Number],
     ) -> None:
-        """Update the vector's 'x_postion_function' to a new position function."""
+        """Update the vector's 'x_position_function' to a new position function."""
         if not callable(new_x_position_function):
             raise TypeError(
                 "The parameter 'new_x_position_function' type should be a callable that to receive a number and return a number.\n"
@@ -73,7 +73,7 @@ class MovementVector:
         self,
         new_y_position_function: Callable[[Number], Number],
     ) -> None:
-        """Update the vector's 'y_postion_function' to a new position function."""
+        """Update the vector's 'y_position_function' to a new position function."""
         if not callable(new_y_position_function):
             raise TypeError(
                 "The parameter 'new_y_position_function' type should be a callable that to receive a number and return a number.\n"
