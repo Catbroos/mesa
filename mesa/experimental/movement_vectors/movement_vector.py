@@ -24,13 +24,13 @@ class MovementVector:
         """Create a movement vector with position and reverse position functions."""
         if not callable(x_position_function):
             raise TypeError(
-                "The parameter 'x_position_function' type should be a callable\n"
+                "Expected 'x_position_function' to be a callable\n"
                 "that receives a number and returns a number.\n"
                 f"Got '{type(x_position_function).__name__}' instead."
             )
         if not callable(y_position_function):
             raise TypeError(
-                "The parameter 'y_position_function' type should be a callable\n"
+                "Expected 'y_position_function' to be a callable\n"
                 "that receives a number and returns a number.\n"
                 f"Got '{type(y_position_function).__name__}' instead."
             )
@@ -39,8 +39,8 @@ class MovementVector:
             and inv_x_position_function is not None
         ):
             raise TypeError(
-                "The parameter 'inv_x_position_function' type should be a callable\n"
-                "that receives a number and returns a number, or should be None.\n"
+                "Expected 'inv_x_position_function' to be None or a callable\n"
+                "that receives a number and returns a number.\n"
                 f"Got '{type(inv_x_position_function).__name__}' instead."
             )
         if (
@@ -48,8 +48,8 @@ class MovementVector:
             and inv_y_position_function is not None
         ):
             raise TypeError(
-                "The parameter 'inv_y_position_function' type should be a callable\n"
-                "that receives a number and returns a number, or should be None.\n"
+                "Expected 'inv_y_position_function' to be None or a callable\n"
+                "that receives a number and returns a number.\n"
                 f"Got '{type(inv_y_position_function).__name__}' instead."
             )
 
