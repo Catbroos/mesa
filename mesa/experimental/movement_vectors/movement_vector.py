@@ -65,8 +65,9 @@ class MovementVector:
         """Update the vector's 'x_position_function' to a new position function."""
         if not callable(new_x_position_function):
             raise TypeError(
-                "The parameter 'new_x_position_function' type should be a callable that to receive a number and return a number.\n"
-                f"But it is '{type(new_x_position_function).__name__}'."
+                "Expected 'new_x_position_function' to be a callable\n"
+                "that to receive a number and return a number.\n"
+                f"Got '{type(new_x_position_function).__name__}' instead."
             )
 
         self.x_position_function = new_x_position_function
