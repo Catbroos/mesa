@@ -6,7 +6,11 @@ Number = int | float
 
 
 class MovementVector:
-    """Represent a movement vector defined by position functions."""
+    """Represent a movement vector defined by position functions.
+
+    It has type guard clauses to verify whether the parameters that should be callables are callables, but does not verify whether the callables' arguments and their return values are numbers.
+    Also, in the future, replace the parameters that differentiate x and y axes with parameters containing all values for each axes, allowing users to work with any number of dimensions.
+    """
 
     def __init__(
         self,
@@ -15,11 +19,7 @@ class MovementVector:
         inv_x_position_function: Callable[[Number], Number] | None = None,
         inv_y_position_function: Callable[[Number], Number] | None = None,
     ) -> None:
-        """Create a movement vector with position and reverse position functions.
-
-        It has type guard clauses to verify whether the parameters are callables, but does not verify whether the callables' arguments and their return values are numbers.
-        In the future, add type guard clauses to verify whether the callables receive a number and return a number. Also, in the future, replace 'x_position_function' and 'y_position_function' parameters with a 'position_functions' parameter containing all position functions, allowing users to work with any number of dimensions. This will also be done for 'inv_x_position_function' and 'inv_y_position_function' parameters as well.
-        """
+        """Create a movement vector with position and reverse position functions."""
         if not callable(x_position_function):
             raise TypeError(
                 "The parameter 'x_position_function' type should be a callable\n"
