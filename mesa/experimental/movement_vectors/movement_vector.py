@@ -2,6 +2,8 @@
 
 from collections.abc import Callable
 
+from mesa import Agent
+
 Number = int | float
 
 
@@ -107,3 +109,14 @@ class MovementVector:
             )
 
         self.inv_y_position_function = new_inv_y_position_function
+
+    def update_agent_position(self, agent: Agent) -> None:
+        """Update the agent's position using this vector's position functions."""
+        if not isinstance(agent, Agent):
+            raise TypeError(
+                "Expected 'agent' to be an instance of Agent class.\n"
+                f"Got '{type(agent).__name__}' instead."
+            )
+
+        now = agent.model.time
+        agent.cell = (self.x_position_function(now), self.y_position_function(now))
