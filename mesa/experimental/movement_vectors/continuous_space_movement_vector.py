@@ -4,6 +4,9 @@ from collections.abc import Callable
 
 from movement_vector import MovementVector
 
+from mesa import Agent
+from mesa.time import EventGenerator, Schedule
+
 Number = int | float
 
 
@@ -23,4 +26,24 @@ class ContinuousSpaceMovementVector(MovementVector):
             y_position_function=y_position_function,
             inv_x_position_function=inv_x_position_function,
             inv_y_position_function=inv_y_position_function,
+        )
+
+    def move_by_time_interval(
+        self, agent: Agent, time_interval: Number
+    ) -> EventGenerator:
+        """Init the movement using a regular time interval."""
+        if not isinstance(agent, Agent):
+            raise TypeError(
+                "Expected 'agent' to be an instance of Agent class.\n"
+                f"Got '{type(agent).__name__}' instead."
+            )
+        if not isinstance(time_interval, Number):
+            raise TypeError(
+                "Expected 'time_interval' to be a number.\n"
+                f"Got '{type(time_interval).__name__}' instead."
+            )
+
+        return agent.model.schedule_recurring(
+            self.update_agent_position(agent=agent),
+            Schedule(interval=time_interval, start=agent.model.time),
         )
